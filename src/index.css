@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/40 backdrop-blur-xl border border-white/50 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+  }
+  
+  .glass-input {
+    @apply bg-white/50 border border-white/60 focus:bg-white/80 focus:ring-2 focus:ring-indigo-400/50 outline-none backdrop-blur-md transition-all;
+  }
+  
+  .glass-button {
+    @apply bg-white/60 hover:bg-white/80 border border-white/60 shadow-sm backdrop-blur-md transition-all;
+  }
+  
+  .glass-button-primary {
+    @apply bg-indigo-600/90 hover:bg-indigo-700/90 text-white border border-indigo-500/50 shadow-md backdrop-blur-md transition-all;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(-45deg, #e0e7ff, #f3e8ff, #fce7f3, #e0f2fe);
+  background-size: 400% 400%;
+  animation: liquid-bg 15s ease infinite;
+  color: #18181b; /* High contrast text for WCAG 3.0 */
+}
+
+@keyframes liquid-bg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
